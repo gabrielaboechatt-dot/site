@@ -78,18 +78,24 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
   filter:blur(34px);opacity:.75;animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(2%) scale(1.04)}}
 .illo{display:block;width:min(240px,60%);height:auto;margin:1rem auto 0}
+.hero .illo.tight{width:min(560px,96%);height:auto;max-width:none;margin:2.2rem auto .6rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+@media (max-width:600px){.hero .illo.tight{width:100%;height:auto;margin:1.8rem auto .4rem}}
+.walker{transform-box:view-box;transform-origin:222px 155px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media (prefers-reduced-motion:reduce){.walker{animation:none}}
+@media (max-width:400px){.hero .ctas .pill{font-size:.84rem;padding:.7rem 1.05rem;white-space:nowrap}}
 .illo .float{animation:bob 4s ease-in-out infinite alternate}
 .illo .f2,.illo .f5{animation-delay:-1.3s}.illo .f3,.illo .f6{animation-delay:-2.6s}
 @keyframes bob{to{transform:translateY(-6px)}}
 @keyframes settle{0%{transform:rotate(-9deg)}55%{transform:rotate(3deg)}100%{transform:rotate(0)}}
 .eyebrow{font-family:var(--f-title);font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:.9rem}
-.hero h1{font-size:clamp(2.2rem,6.2vw,4.4rem);line-height:1.02;font-weight:700;margin:0 auto;max-width:16ch}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.6rem);line-height:1.02;font-weight:700;margin:0 auto;max-width:16ch}
 .hero h1 .sub{display:block;color:var(--orange);font-size:1.08em;line-height:1}
 .hero .lead{margin:.9rem auto 0;font-family:var(--f-sub);font-size:clamp(1.35rem,2.6vw,1.7rem);color:var(--muted)}
 .hero .ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
 .hero{min-height:calc(100vh - 63px);min-height:calc(100svh - 63px);display:flex;flex-direction:column;justify-content:center}
 @media (max-width:600px){.hero{padding-block:1rem 1.4rem}.eyebrow{font-size:.68rem;letter-spacing:.08em;margin-bottom:.9rem}.hero .illo{width:auto;height:min(30svh,230px);max-width:80%;margin-top:1.2rem}.hero .ctas{margin-top:1.4rem}.hero .lead{margin-top:.9rem}}
-@media (max-width:600px) and (max-height:640px){.hero h1{font-size:2rem}.hero .illo{height:22svh;margin-top:.8rem}.hero .ctas{margin-top:1rem}.hero .lead{font-size:1.25rem;margin-top:.6rem}}
+@media (max-width:600px) and (max-height:640px){.hero h1{font-size:1.75rem}.hero .illo{height:22svh;margin-top:.8rem}.hero .ctas{margin-top:1rem}.hero .lead{font-size:1.25rem;margin-top:.6rem}}
 
 /* planilha interativa */
 .sim{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -30px rgba(40,20,60,.45);text-align:left;overflow:hidden;display:flex;flex-direction:column}
@@ -299,48 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   <div class="wrap">
     <p class="eyebrow" data-t="eyebrow">Soluções para pequenos empreendedores.</p>
     <h1 data-t="h1">Produtividade não é trabalhar mais. <span class="sub">É trabalhar melhor.</span></h1>
-    <svg class="illo" viewBox="0 0 400 290" role="img" aria-labelledby="illo-t">
-      <title id="illo-t">Empreendedora equilibrando várias tarefas ao mesmo tempo</title>
-      <ellipse cx="200" cy="262" rx="150" ry="10" fill="var(--fg)" opacity=".08"/>
-      <!-- braços de trás -->
-      <g fill="none" stroke="var(--violet-arm)" stroke-width="13" stroke-linecap="round">
-        <path d="M182 140 Q150 110 122 62"/>
-        <path d="M218 140 Q250 110 280 62"/>
-        <path d="M180 150 Q130 140 92 112"/>
-        <path d="M220 150 Q270 142 312 118"/>
-        <path d="M182 165 Q140 178 102 178"/>
-        <path d="M218 165 Q262 180 300 182"/>
-      </g>
-      <g fill="var(--skin)">
-        <circle cx="122" cy="60" r="8"/><circle cx="280" cy="60" r="8"/>
-        <circle cx="92" cy="111" r="8"/><circle cx="312" cy="118" r="8"/>
-        <circle cx="101" cy="178" r="8"/><circle cx="301" cy="182" r="8"/>
-      </g>
-      <!-- objetos -->
-      <g class="float f1"><rect x="92" y="12" width="56" height="42" rx="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5" transform="rotate(-10 120 33)"/><path d="M104 26h30M104 34h22M104 42h28" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" transform="rotate(-10 120 33)"/></g>
-      <g class="float f2"><circle cx="286" cy="32" r="24" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/><path d="M286 18v14l10 6" stroke="var(--violet)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-      <g class="float f3"><path d="M90 104 L58 74" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/><ellipse cx="52" cy="66" rx="9" ry="14" transform="rotate(-45 52 66)" fill="none" stroke="var(--fg)" stroke-width="2.5"/><ellipse cx="52" cy="66" rx="4" ry="12" transform="rotate(-45 52 66)" fill="none" stroke="var(--fg)" stroke-width="2"/></g>
-      <g class="float f4"><path d="M300 112 h54 a27 20 0 0 1 -54 0z" fill="var(--fg)"/><path d="M318 100 q4 -6 0 -12 M330 100 q4 -6 0 -12" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-      <g class="float f5"><rect x="74" y="160" width="26" height="42" rx="5" fill="var(--fg)" transform="rotate(-14 87 181)"/><rect x="79" y="166" width="16" height="28" rx="2" fill="var(--orange-soft)" transform="rotate(-14 87 181)"/></g>
-      <g class="float f6"><path d="M300 192 l14 -34 h50 l-14 34z" fill="var(--violet-soft)" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/><path d="M290 192 h66" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/></g>
-      <!-- corpo -->
-      <path d="M200 238 C120 238 112 258 150 262 L250 262 C288 258 280 238 200 238Z" fill="var(--legs)"/>
-      <path d="M128 238 C140 216 260 216 272 238 C250 250 150 250 128 238Z" fill="var(--legs)"/>
-      <path d="M168 132 Q200 118 232 132 L240 222 Q200 232 160 222 Z" fill="var(--violet)"/>
-      <path d="M192 128 L200 150 L208 128" fill="var(--surface)"/>
-      <!-- mãos no joelho -->
-      <path d="M166 172 Q150 205 150 228" stroke="var(--violet-arm)" stroke-width="13" fill="none" stroke-linecap="round"/>
-      <path d="M234 172 Q250 205 250 228" stroke="var(--violet-arm)" stroke-width="13" fill="none" stroke-linecap="round"/>
-      <circle cx="150" cy="230" r="7" fill="var(--skin)"/><circle cx="250" cy="230" r="7" fill="var(--skin)"/>
-      <!-- cabeça -->
-      <rect x="193" y="112" width="14" height="14" fill="var(--skin)"/>
-      <circle cx="200" cy="58" r="13" fill="var(--hair)"/>
-      <circle cx="200" cy="92" r="27" fill="var(--skin)"/>
-      <path d="M173 92 C172 66 190 62 200 64 C214 62 230 70 227 94 C222 78 208 74 200 76 C188 76 178 80 173 92Z" fill="var(--hair)"/>
-      <g fill="none" stroke="var(--fg)" stroke-width="2.4"><circle cx="190" cy="94" r="8"/><circle cx="211" cy="94" r="8"/><path d="M198 94h5"/></g>
-      <path d="M186 95q4 3 8 0M207 95q4 3 8 0" stroke="var(--fg)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <path d="M194 106q6 5 12 0" stroke="var(--fg)" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </svg>
+    <svg class="illo tight" viewBox="40 74 364 88" role="img" aria-label="Silhueta de uma pessoa se equilibrando na corda bamba"><path d="M0 96 L222 155 L440 96" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-linejoin="round"/><path class="walker" d="M159.5 90.5 160 92 192.8 98 195.2 99.5 197.8 99.5 202.8 102 207.8 101.5 212.8 103.2 212 117.5 218.2 133 218.2 143.2 216 152.5 216.5 154 222.8 155.2 227.8 154.5 227.8 153.2 224.8 150.5 223.8 146.8 224 139.8 226 135.5 227 129.2 226.5 107.5 227.5 106.5 243.2 111.2 246.2 113.2 248.8 113 287 127 286.8 125.2 250 112 246.8 109.2 233.8 102 226.8 94.2 223 92.2 225 87.8 225.5 82.5 222.8 80 219.8 80.2 218 81.8 217.2 86.2 218.2 89.5 216.8 91.2 212 92.2 207.5 96.2 204.2 97.5 199 97.2 197 95.8 192.8 96.5 173 92.2Z" fill="var(--fg)"/></svg>
     <div class="ctas">
       <a class="pill solid" href="#contato"><span data-t="cta1">Entre em contato para conversarmos</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
