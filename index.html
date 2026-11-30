@@ -238,6 +238,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   .bar{min-width:28px}
   .alert{font-size:.7rem;margin:.5rem .6rem .6rem!important;padding:.45rem .55rem}
 }
+/* efeitos de rolagem */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.scroll-cue{position:absolute;left:50%;bottom:.7rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.1rem;color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-family:var(--f-title);font-weight:600;transition:opacity .4s}
+.scroll-cue svg{width:22px;height:22px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.scroll-cue.gone{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 
 <nav class="top">
@@ -311,6 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
     </div>
     <p class="lead" data-t="lead">Te ajudo a achar o equilíbrio.</p>
   </div>
+  <a class="scroll-cue" href="#servicos" aria-label="Ver serviços"><span data-t="cue">Role</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
 </header>
 
 <section id="servicos" class="paper">
@@ -476,7 +485,7 @@ badge:"Engenharia de Produção e Matemática · UFRJ","t-label":"Trajetória","
 bio:"Formação em Engenharia de Produção e Matemática na UFRJ. Experiência em operações e estoque, consultoria de processos para empresas de óleo e gás e do setor marítimo, e automações com IA. Atendo de forma remota, em português e inglês.",
 tl1:"Operações e estoque: auditoria, indicadores e painéis em Power BI.",tl2:"Projetos de processos e otimização, vendas consultivas e automações.",tl3t:"Engenharia de Produção · UFRJ",tl3:"Processos, operações e logística. Inclui o Crivo, ferramenta de IA criada com a Visagio.",tl4t:"Matemática · UFRJ",tl4:"Raciocínio analítico e otimização aplicados a problemas reais.",
 "ct-title":'Me conta o que <span class="sub">toma o seu tempo.</span>',foot:"Atendimento remoto",
-scL:"TRABALHO",scR:"VIDA",waDiag:"Olá, Gabi! Gostaria de agendar um diagnóstico do meu negócio.",waMain:"Olá, Gabi! Vi seu site e gostaria de conversar.",
+cue:"Role",scL:"TRABALHO",scR:"VIDA",waDiag:"Olá, Gabriela! Gostaria de agendar um diagnóstico do meu negócio.",waMain:"Olá, Gabriela! Vi seu site e gostaria de conversar.",
 th:["Ingrediente","Precisa","Preço atual","Custo","Variação"],thm:["Receita","Custo unit.","Preço de venda","Margem",""],total:"Total da semana",
 alertUp:(n,p)=>`${n} subiu ${p}% desde a última compra. A margem já considera o preço novo.`,alertOk:"Nenhum ingrediente subiu desde a última compra."},
 en:{nav1:"Services",nav2:"Projects",nav3:"Background",navcta:"Let's talk",
@@ -497,7 +506,7 @@ badge:"Production Engineering and Mathematics · UFRJ","t-label":"Background","t
 bio:"Production Engineering and Mathematics at UFRJ, Brazil. Experience in operations and inventory, process consulting for oil and gas and maritime companies, and AI automations. I work remotely, in English and Portuguese.",
 tl1:"Operations and inventory: audits, KPIs and Power BI dashboards.",tl2:"Process and optimization projects, consultative sales and automations.",tl3t:"Production Engineering · UFRJ",tl3:"Processes, operations and logistics. Includes Crivo, an AI tool built with Visagio.",tl4t:"Mathematics · UFRJ",tl4:"Analytical thinking and optimization applied to real problems.",
 "ct-title":'Tell me what <span class="sub">takes up your time.</span>',foot:"Remote services",
-scL:"WORK",scR:"LIFE",waDiag:"Hi Gabriela! I'd like to book a diagnosis for my business.",waMain:"Hi Gabriela! I saw your website and would like to talk.",
+cue:"Scroll",scL:"WORK",scR:"LIFE",waDiag:"Hi Gabriela! I'd like to book a diagnosis for my business.",waMain:"Hi Gabriela! I saw your website and would like to talk.",
 th:["Ingredient","Needed","Current price","Cost","Change"],thm:["Recipe","Unit cost","Selling price","Margin",""],total:"Weekly total",
 alertUp:(n,p)=>`${n} went up ${p}% since the last purchase. Margins already use the new price.`,alertOk:"No ingredient went up since the last purchase."}
 };
@@ -617,5 +626,17 @@ document.getElementById("d-back").onclick=()=>{sel=-1;renderArc();renderDetail()
 document.getElementById("lang-pt").onclick=()=>setLang("pt");
 document.getElementById("lang-en").onclick=()=>setLang("en");
 apply();
+/* efeitos de rolagem */
+(function(){
+ const cue=document.querySelector(".scroll-cue");
+ addEventListener("scroll",()=>{cue.classList.toggle("gone",scrollY>60)},{passive:true});
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ const groups=[".sec-head",".main-svc",".arc",".detail",".about .photo",".contact h2",".ct-lead",".channels"];
+ const els=[];
+ groups.forEach(s=>document.querySelectorAll(s).forEach(e=>{e.classList.add("reveal");els.push(e)}));
+ document.querySelectorAll(".arch,.tl > div").forEach((e,i)=>{e.classList.add("reveal");e.style.setProperty("--d",(i%4*0.12)+"s");els.push(e)});
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+ els.forEach(e=>io.observe(e));
+})();
 })();
 </script>
