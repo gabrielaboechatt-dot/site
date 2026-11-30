@@ -620,16 +620,17 @@ function renderArc(){
 }
 function renderDetail(){document.getElementById("d-home").hidden=sel>=0;document.getElementById("d-proj").hidden=sel<0;if(sel<0)return;const p=PROJ[sel];document.getElementById("d-who").textContent=p.who[lang];document.getElementById("d-title").textContent=p.t[lang];document.getElementById("d-text").textContent=p.d[lang]}
 
-function wa(id,msg){document.getElementById(id).href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)}
+function trk(pg,url){return "/"+pg+".html?to="+encodeURIComponent(url)}
+function wa(id,pg,msg){document.getElementById(id).href=trk(pg,"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg))}
 function apply(){
  const t=T[lang];document.documentElement.lang=lang==="pt"?"pt-BR":"en";
  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(v!==undefined)el.innerHTML=v});
  
  document.getElementById("lang-pt").setAttribute("aria-pressed",lang==="pt");document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en");
- wa("wa-diag",t.waDiag);wa("wa-main",t.waMain);
+ wa("wa-diag","clique-agendar",t.waDiag);wa("wa-main","clique-whatsapp",t.waMain);
  const ml=document.getElementById("mail-main"),ms=encodeURIComponent(t.mailSub),mb=encodeURIComponent(t.mailBody);
- if(matchMedia("(pointer:fine)").matches){ml.href="https://mail.google.com/mail/?view=cm&fs=1&to=gabrielaboechatt@gmail.com&su="+ms+"&body="+mb;ml.target="_blank";ml.rel="noopener"}
- else{ml.href="mailto:gabrielaboechatt@gmail.com?subject="+ms+"&body="+mb;ml.removeAttribute("target")}
+ if(matchMedia("(pointer:fine)").matches){ml.href=trk("clique-email","https://mail.google.com/mail/?view=cm&fs=1&to=gabrielaboechatt@gmail.com&su="+ms+"&body="+mb);ml.target="_blank";ml.rel="noopener"}
+ else{ml.href=trk("clique-email","mailto:gabrielaboechatt@gmail.com?subject="+ms+"&body="+mb);ml.removeAttribute("target")}
  renderOrders();renderTable();renderArc();renderDetail();
 }
 function setLang(l){lang=l;try{localStorage.setItem("gb-lang",l)}catch(e){}apply()}
@@ -652,3 +653,4 @@ apply();
 })();
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "52c639c590954d33828eb85c3f01cca7"}'></script><!-- End Cloudflare Web Analytics -->
