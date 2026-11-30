@@ -525,7 +525,7 @@ badge:"Engenharia de Produção e Matemática · UFRJ","t-label":"Trajetória","
 bio:"Formação em Engenharia de Produção e Matemática na UFRJ. Experiência em operações e estoque, consultoria de processos para empresas de óleo e gás e do setor marítimo, e automações com IA. Atendo de forma remota, em português e inglês.",
 tl1:"Operações e estoque: auditoria, indicadores e painéis em Power BI.",tl2:"Projetos de processos e otimização, vendas consultivas e automações.",tl3t:"Engenharia de Produção · UFRJ",tl3:"Processos, operações e logística. Inclui o Crivo, ferramenta de IA criada com a Visagio.",tl4t:"Matemática · UFRJ",tl4:"Raciocínio analítico e otimização aplicados a problemas reais.",
 "ct-title":'Me conta o que <span class="sub">toma o seu tempo.</span>',foot:"Atendimento remoto",
-cue:"Role",scL:"TRABALHO",scR:"VIDA",waDiag:"Olá, Gabriela! Gostaria de agendar um diagnóstico do meu negócio.",waMain:"Olá, Gabriela! Vi seu site e gostaria de conversar.",mailSub:"Contato pelo site",mailBody:"Olá, Gabriela!\n\nVi seu site e gostaria de conversar sobre o meu negócio.\n\nMeu nome:\nMeu negócio:\nO que mais toma meu tempo hoje:\n\nObrigado!",
+cue:"Role",scL:"TRABALHO",scR:"VIDA",waDiag:"Olá, Gabriela! Gostaria de agendar um diagnóstico do meu negócio.",waMain:"Olá, Gabriela! Vi seu site e gostaria de conversar.",mailSub:"Contato pelo site",mailBody:"Olá, Gabriela!\n\nVi seu site e gostaria de conversar sobre o meu negócio.\n\n",
 th:["Ingrediente","Precisa","Preço atual","Custo","Variação"],thm:["Receita","Custo unit.","Preço de venda","Margem",""],total:"Total da semana",
 alertUp:(n,p)=>`${n} subiu ${p}% desde a última compra. A margem já considera o preço novo.`,alertOk:"Nenhum ingrediente subiu desde a última compra."},
 en:{nav1:"Services",nav2:"Projects",nav3:"Background",navcta:"Let's talk",
@@ -546,7 +546,7 @@ badge:"Production Engineering and Mathematics · UFRJ","t-label":"Background","t
 bio:"Production Engineering and Mathematics at UFRJ, Brazil. Experience in operations and inventory, process consulting for oil and gas and maritime companies, and AI automations. I work remotely, in English and Portuguese.",
 tl1:"Operations and inventory: audits, KPIs and Power BI dashboards.",tl2:"Process and optimization projects, consultative sales and automations.",tl3t:"Production Engineering · UFRJ",tl3:"Processes, operations and logistics. Includes Crivo, an AI tool built with Visagio.",tl4t:"Mathematics · UFRJ",tl4:"Analytical thinking and optimization applied to real problems.",
 "ct-title":'Tell me what <span class="sub">takes up your time.</span>',foot:"Remote services",
-cue:"Scroll",scL:"WORK",scR:"LIFE",waDiag:"Hi Gabriela! I'd like to book a diagnosis for my business.",waMain:"Hi Gabriela! I saw your website and would like to talk.",mailSub:"Contact from your website",mailBody:"Hi Gabriela,\n\nI saw your website and would like to talk about my business.\n\nMy name:\nMy business:\nWhat takes up most of my time today:\n\nThanks!",
+cue:"Scroll",scL:"WORK",scR:"LIFE",waDiag:"Hi Gabriela! I'd like to book a diagnosis for my business.",waMain:"Hi Gabriela! I saw your website and would like to talk.",mailSub:"Contact from your website",mailBody:"Hi Gabriela,\n\nI saw your website and would like to talk about my business.\n\n",
 th:["Ingredient","Needed","Current price","Cost","Change"],thm:["Recipe","Unit cost","Selling price","Margin",""],total:"Weekly total",
 alertUp:(n,p)=>`${n} went up ${p}% since the last purchase. Margins already use the new price.`,alertOk:"No ingredient went up since the last purchase."}
 };
@@ -659,7 +659,9 @@ function apply(){
  
  document.getElementById("lang-pt").setAttribute("aria-pressed",lang==="pt");document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en");
  wa("wa-diag",t.waDiag);wa("wa-main",t.waMain);
- document.getElementById("mail-main").href="mailto:gabrielaboechatt@gmail.com?subject="+encodeURIComponent(t.mailSub)+"&body="+encodeURIComponent(t.mailBody);
+ const ml=document.getElementById("mail-main"),ms=encodeURIComponent(t.mailSub),mb=encodeURIComponent(t.mailBody);
+ if(matchMedia("(pointer:fine)").matches){ml.href="https://mail.google.com/mail/?view=cm&fs=1&to=gabrielaboechatt@gmail.com&su="+ms+"&body="+mb;ml.target="_blank";ml.rel="noopener"}
+ else{ml.href="mailto:gabrielaboechatt@gmail.com?subject="+ms+"&body="+mb;ml.removeAttribute("target")}
  renderOrders();renderTable();renderArc();renderDetail();
 }
 function setLang(l){lang=l;try{localStorage.setItem("gb-lang",l)}catch(e){}apply()}
