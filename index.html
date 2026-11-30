@@ -74,12 +74,15 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 /* hero */
 .hero{position:relative;padding-block:2.2rem 2.6rem;text-align:center;isolation:isolate}
 .haze{position:absolute;inset:30% 0 0 0;z-index:-1;pointer-events:none;
-  background:radial-gradient(38% 42% at 25% 45%,var(--orange-soft),transparent 70%),radial-gradient(40% 45% at 75% 50%,var(--violet-soft),transparent 72%),radial-gradient(30% 30% at 50% 70%,color-mix(in srgb,var(--orange-soft) 60%,var(--violet-soft)),transparent 70%);
+  background:radial-gradient(45% 40% at 50% 42%,var(--orange-soft),transparent 72%);
   filter:blur(34px);opacity:.75;animation:drift 16s ease-in-out infinite alternate}
+.haze::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 35% at 50% 100%,var(--violet-soft),transparent 75%);opacity:0;transition:opacity 1.2s ease}
+.scrolled .haze::after{opacity:1}
 @keyframes drift{to{transform:translateX(2%) scale(1.04)}}
 .illo{display:block;width:min(240px,60%);height:auto;margin:1rem auto 0}
-.hero .illo.tight{width:min(560px,96%);height:auto;max-width:none;margin:2.2rem auto .6rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-@media (max-width:600px){.hero .illo.tight{width:100%;height:auto;margin:1.8rem auto .4rem}}
+.hero{overflow-x:clip}
+.hero .illo.tight{width:min(400px,90%);height:auto;max-width:none;overflow:visible;margin:3rem auto 2.2rem}
+@media (max-width:600px){.hero .illo.tight{width:86%;height:auto;margin:2.6rem auto 2.2rem}}
 .walker{transform-box:view-box;transform-origin:222px 155px;animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 @media (prefers-reduced-motion:reduce){.walker{animation:none}}
@@ -89,12 +92,12 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 @keyframes bob{to{transform:translateY(-6px)}}
 @keyframes settle{0%{transform:rotate(-9deg)}55%{transform:rotate(3deg)}100%{transform:rotate(0)}}
 .eyebrow{font-family:var(--f-title);font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:.9rem}
-.hero h1{font-size:clamp(1.9rem,5.2vw,3.6rem);line-height:1.02;font-weight:700;margin:0 auto;max-width:16ch}
-.hero h1 .sub{display:block;color:var(--orange);font-size:1.08em;line-height:1}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.6rem);line-height:1.08;font-weight:700;margin:0 auto;max-width:16ch}
+.hero h1 .sub{display:block;color:var(--orange);font-size:1.08em;line-height:1;margin-top:.35em}
 .hero .lead{margin:.9rem auto 0;font-family:var(--f-sub);font-size:clamp(1.35rem,2.6vw,1.7rem);color:var(--muted)}
 .hero .ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
 .hero{min-height:calc(100vh - 63px);min-height:calc(100svh - 63px);display:flex;flex-direction:column;justify-content:center}
-@media (max-width:600px){.hero{padding-block:1rem 1.4rem}.eyebrow{font-size:.68rem;letter-spacing:.08em;margin-bottom:.9rem}.hero .illo{width:auto;height:min(30svh,230px);max-width:80%;margin-top:1.2rem}.hero .ctas{margin-top:1.4rem}.hero .lead{margin-top:.9rem}}
+@media (max-width:600px){.hero{padding-block:1rem 1.4rem}.eyebrow{font-size:.68rem;letter-spacing:.08em;margin-bottom:1.5rem}.hero .illo{width:auto;height:min(30svh,230px);max-width:80%;margin-top:1.2rem}.hero .ctas{margin-top:.4rem}.hero .lead{margin-top:.9rem}}
 @media (max-width:600px) and (max-height:640px){.hero h1{font-size:1.75rem}.hero .illo{height:22svh;margin-top:.8rem}.hero .ctas{margin-top:1rem}.hero .lead{font-size:1.25rem;margin-top:.6rem}}
 
 /* planilha interativa */
@@ -305,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   <div class="wrap">
     <p class="eyebrow" data-t="eyebrow">Soluções para pequenos empreendedores.</p>
     <h1 data-t="h1">Produtividade não é trabalhar mais. <span class="sub">É trabalhar melhor.</span></h1>
-    <svg class="illo tight" viewBox="40 74 364 88" role="img" aria-label="Silhueta de uma pessoa se equilibrando na corda bamba"><path d="M0 96 L222 155 L440 96" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-linejoin="round"/><path class="walker" d="M159.5 90.5 160 92 192.8 98 195.2 99.5 197.8 99.5 202.8 102 207.8 101.5 212.8 103.2 212 117.5 218.2 133 218.2 143.2 216 152.5 216.5 154 222.8 155.2 227.8 154.5 227.8 153.2 224.8 150.5 223.8 146.8 224 139.8 226 135.5 227 129.2 226.5 107.5 227.5 106.5 243.2 111.2 246.2 113.2 248.8 113 287 127 286.8 125.2 250 112 246.8 109.2 233.8 102 226.8 94.2 223 92.2 225 87.8 225.5 82.5 222.8 80 219.8 80.2 218 81.8 217.2 86.2 218.2 89.5 216.8 91.2 212 92.2 207.5 96.2 204.2 97.5 199 97.2 197 95.8 192.8 96.5 173 92.2Z" fill="var(--fg)"/></svg>
+    <svg class="illo tight" viewBox="110 72 224 90" role="img" aria-label="Silhueta de uma pessoa se equilibrando na corda bamba"><path d="M-700 -90 L222 155 L1144 -94.5" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path class="walker" d="M159.5 90.5 160 92 192.8 98 195.2 99.5 197.8 99.5 202.8 102 207.8 101.5 212.8 103.2 212 117.5 218.2 133 218.2 143.2 216 152.5 216.5 154 222.8 155.2 227.8 154.5 227.8 153.2 224.8 150.5 223.8 146.8 224 139.8 226 135.5 227 129.2 226.5 107.5 227.5 106.5 243.2 111.2 246.2 113.2 248.8 113 287 127 286.8 125.2 250 112 246.8 109.2 233.8 102 226.8 94.2 223 92.2 225 87.8 225.5 82.5 222.8 80 219.8 80.2 218 81.8 217.2 86.2 218.2 89.5 216.8 91.2 212 92.2 207.5 96.2 204.2 97.5 199 97.2 197 95.8 192.8 96.5 173 92.2Z" fill="var(--fg)"/></svg>
     <div class="ctas">
       <a class="pill solid" href="#contato"><span data-t="cta1">Entre em contato para conversarmos</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -637,7 +640,7 @@ apply();
 /* efeitos de rolagem */
 (function(){
  const cue=document.querySelector(".scroll-cue");
- addEventListener("scroll",()=>{cue.classList.toggle("gone",scrollY>60)},{passive:true});
+ addEventListener("scroll",()=>{cue.classList.toggle("gone",scrollY>60);document.documentElement.classList.toggle("scrolled",scrollY>20)},{passive:true});
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
  const groups=[".sec-head",".sim-wrap",".flow-h",".flow > .pill",".spot .src",".arc",".detail",".about .photo",".contact h2",".ct-lead",".channels"];
  const els=[];
